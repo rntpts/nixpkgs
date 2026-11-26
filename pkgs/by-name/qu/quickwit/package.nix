@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
 
   # rust
   rustPlatform,
@@ -52,7 +53,14 @@ let
       nodejs
     ];
 
+    buildInputs = [
+      bashNonInteractive
+    ];
+
     dontStrip = true;
+
+    strictDeps = true;
+    __structuredAttrs = true;
   });
 in
 rustPlatform.buildRustPackage (finalAttrs: {
