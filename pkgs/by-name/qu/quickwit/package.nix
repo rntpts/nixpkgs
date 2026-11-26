@@ -116,6 +116,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     updateScript = nix-update-script { };
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Sub-second search & analytics engine on cloud storage";
     homepage = "https://quickwit.io/";
