@@ -9,6 +9,7 @@
   postBuild ? "",
   ignoreCollisions ? false,
   requiredPerlModules,
+  derivationArgs ? {},
 }:
 
 # Create a perl executable that knows about additional packages.
@@ -19,6 +20,8 @@ let
     in
     buildEnv {
       name = "${perl.name}-env";
+
+      inherit derivationArgs;
 
       inherit paths;
       inherit ignoreCollisions;

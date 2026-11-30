@@ -58,6 +58,7 @@ let
         inherit (pkgs) requiredPerlModules;
       };
       withPackages = f: buildEnv.override { extraLibs = f pkgs; };
+      withPackages' = f: buildEnv.override { extraLibs = f pkgs; derivationArgs.strictDeps = false; };
       pkgs = perlPackages // (overrides pkgs);
       interpreter = "${self}/bin/perl";
       libPrefix = "lib/perl5/site_perl";
