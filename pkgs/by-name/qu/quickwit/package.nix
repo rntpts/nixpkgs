@@ -6,7 +6,10 @@
   # rust
   rustPlatform,
   protobuf,
+  pkg-config,
+  aws-lc,
   rust-jemalloc-sys,
+  zstd,
 
   # nodejs
   fetchYarnDeps,
@@ -55,7 +58,15 @@ in
 rustPlatform.buildRustPackage (finalAttrs: {
   inherit pname version src;
 
-  buildInputs = [ rust-jemalloc-sys ];
+  nativeBuildInputs = [
+    pkg-config
+  ];
+
+  buildInputs = [
+    aws-lc
+    rust-jemalloc-sys
+    zstd
+  ];
 
   postPatch = ''
     substituteInPlace ./quickwit-ingest/build.rs \
