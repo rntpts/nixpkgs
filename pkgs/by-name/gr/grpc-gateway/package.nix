@@ -38,6 +38,8 @@ buildGoModule (finalAttrs: {
     };
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "GRPC to JSON proxy generator plugin for Google Protocol Buffers";
     longDescription = ''
